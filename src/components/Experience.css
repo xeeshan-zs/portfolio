@@ -14,23 +14,23 @@
     background: rgba(17, 17, 34, 0.2);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 215, 0, 0.08);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 8%, transparent);
     border-radius: var(--radius-lg);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 215, 0, 0.04);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1), inset 0 1px 0 color-mix(in srgb, var(--accent-gold) 4%, transparent);
 }
 
 .experience-icon-wrapper {
     flex-shrink: 0;
     width: 3rem;
     height: 3rem;
-    background: rgba(255, 215, 0, 0.08);
+    background: color-mix(in srgb, var(--accent-gold) 8%, transparent);
     border: 2px solid var(--accent-gold);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--accent-gold);
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--accent-gold) 20%, transparent);
 }
 
 .experience-content {

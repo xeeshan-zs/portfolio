@@ -1,6 +1,6 @@
 .site-footer {
     padding: var(--spacing-2xl) 0 7.5rem;
-    border-top: 1px solid rgba(255, 215, 0, 0.1);
+    border-top: 1px solid color-mix(in srgb, var(--accent-gold) 10%, transparent);
 }
 
 .footer-top {
@@ -52,37 +52,13 @@
 .footer-bottom {
     margin-top: var(--spacing-lg);
     padding-top: var(--spacing-lg);
-    border-top: 1px solid rgba(255, 215, 0, 0.1);
+    border-top: 1px solid color-mix(in srgb, var(--accent-gold) 10%, transparent);
     padding-bottom: var(--spacing-md);
     text-align: center;
 }
 
 .footer-bottom p {
     font-size: 0.9rem;
-}
-
-.footer-scouter {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 8px;
-    font-size: 0.6rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--accent-gold);
-    font-family: 'SF Mono', Consolas, monospace;
-    opacity: 0.6;
-    text-transform: uppercase;
-}
-
-.footer-scouter-dot {
-    display: inline-block;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--accent-gold);
-    box-shadow: 0 0 6px var(--accent-gold);
-    animation: pulse 2s ease-in-out infinite;
 }
 
 @media (max-width: 900px) {

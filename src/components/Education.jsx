@@ -1,3 +1,4 @@
+import { GraduationCap, School } from 'lucide-react';
 import './Education.css';
 
 const educationItems = [
@@ -11,7 +12,7 @@ const educationItems = [
             'Competitive Programming Lead, HackForge',
             'Active in hackathons & tech events',
         ],
-        icon: '🎓',
+        icon: GraduationCap,
     },
     {
         institution: 'APS College, Mangla Cantt',
@@ -22,7 +23,7 @@ const educationItems = [
             'Strong CS foundation',
             'Algorithms & data structures intro',
         ],
-        icon: '📚',
+        icon: School,
     },
 ];
 
@@ -40,7 +41,7 @@ const Education = () => {
                             </div>
                             <div className="edu-card">
                                 <div className="edu-card-top">
-                                    <span className="edu-icon">{item.icon}</span>
+                                    <span className="edu-icon"><item.icon size={22} strokeWidth={1.6} /></span>
                                     <div className="edu-meta">
                                         <h3 className="edu-school">{item.institution}</h3>
                                         <span className="edu-full">{item.full}</span>

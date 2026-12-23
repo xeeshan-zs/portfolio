@@ -8,7 +8,7 @@
     background: rgba(10, 10, 20, 0.5);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 215, 0, 0.06);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent-gold) 6%, transparent);
 }
 
 .logo {
@@ -44,15 +44,15 @@
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     color: var(--text-primary);
-    border: 1px solid rgba(255, 215, 0, 0.08);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 8%, transparent);
     transition: var(--transition-normal);
 }
 
 .social-link:hover {
     transform: translateY(-2px);
-    background: rgba(255, 215, 0, 0.15);
-    border-color: rgba(255, 215, 0, 0.3);
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+    background: color-mix(in srgb, var(--accent-gold) 15%, transparent);
+    border-color: color-mix(in srgb, var(--accent-gold) 30%, transparent);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--accent-gold) 20%, transparent);
     color: var(--accent-gold);
 }
 

@@ -17,15 +17,15 @@
     background: rgba(17, 17, 34, 0.2);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 215, 0, 0.08);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 8%, transparent);
     border-radius: var(--radius-lg);
     transition: var(--transition-normal);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 215, 0, 0.04);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1), inset 0 1px 0 color-mix(in srgb, var(--accent-gold) 4%, transparent);
 }
 
 .skill-block:hover {
-    border-color: rgba(255, 215, 0, 0.2);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 20px rgba(255, 215, 0, 0.08), inset 0 1px 0 rgba(255, 215, 0, 0.08);
+    border-color: color-mix(in srgb, var(--accent-gold) 20%, transparent);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 20px color-mix(in srgb, var(--accent-gold) 8%, transparent), inset 0 1px 0 color-mix(in srgb, var(--accent-gold) 8%, transparent);
     background: rgba(17, 17, 34, 0.3);
     transform: translateY(-2px);
 }
@@ -44,9 +44,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 215, 0, 0.08);
+    background: color-mix(in srgb, var(--accent-gold) 8%, transparent);
     border-radius: 12px;
-    border: 1px solid rgba(255, 215, 0, 0.12);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 12%, transparent);
 }
 
 .skill-block-title {
@@ -69,7 +69,7 @@
     background: rgba(17, 17, 34, 0.25);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 215, 0, 0.06);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 6%, transparent);
     border-radius: 8px;
     font-size: 0.85rem;
     font-family: var(--font-primary);
@@ -82,10 +82,10 @@
 }
 
 .skill-tag:hover {
-    background: rgba(255, 215, 0, 0.12);
-    border-color: rgba(255, 215, 0, 0.25);
+    background: color-mix(in srgb, var(--accent-gold) 12%, transparent);
+    border-color: color-mix(in srgb, var(--accent-gold) 25%, transparent);
     color: var(--accent-gold);
-    box-shadow: 0 0 12px rgba(255, 215, 0, 0.1);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent-gold) 10%, transparent);
     transform: translateY(-1px);
 }
 
@@ -94,7 +94,7 @@
     color: var(--bg-primary);
     background: var(--accent-gold);
     border-color: var(--accent-gold);
-    box-shadow: 0 0 16px var(--accent-gold), 0 0 32px rgba(255, 215, 0, 0.4);
+    box-shadow: 0 0 16px var(--accent-gold), 0 0 32px color-mix(in srgb, var(--accent-gold) 40%, transparent);
     transform: scale(1.1);
 }
 

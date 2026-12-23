@@ -1,0 +1,185 @@
+/* SS Blue Goku. Cel-shaded ki, gi orange as the counter-colour, bevelled panels. */
+[data-theme="ssblue"] ::selection { background: #ff7a1a; color: #030a16; }
+[data-theme="ssblue"] :is(a, button, input, textarea):focus-visible { outline: 3px solid #ff9a3d; outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="ssblue"], [data-theme="ssblue"] :is(a, button) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='32' viewBox='0 0 30 32'%3E%3Cpath d='M3 2 26 16 14 17.5 9 29Z' fill='%23d9fbff' stroke='%230a4dff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer; }
+}
+[data-theme="ssblue"] .container { max-width: 1280px; padding-inline: 40px; }
+[data-theme="ssblue"] .section { min-height: auto; padding: 100px 0; }
+[data-theme="ssblue"] .section-title { display: block; margin-bottom: 48px; font-size: clamp(2.7rem, 7.2vw, 6rem); font-style: italic; font-weight: 900; line-height: .95; letter-spacing: -.03em; text-transform: uppercase; color: #eefaff; }
+[data-theme="ssblue"] .section-title::after { position: static; display: block; width: min(420px, 70%); height: 12px; margin-top: 16px; border-radius: 0; background: linear-gradient(90deg, #ff7a1a 0 34%, #00ccff 34%); box-shadow: none; clip-path: polygon(8px 0, 100% 0, calc(100% - 40px) 100%, 0 100%); }
+[data-theme="ssblue"] .btn { border-radius: 0 16px; corner-shape: bevel; font-size: 1.05rem; font-style: italic; font-weight: 700; box-shadow: none; }
+[data-theme="ssblue"] .btn:hover { box-shadow: 0 10px 26px #00aaff59; }
+[data-theme="ssblue"] .header { background: linear-gradient(#030a16e0, #030a1600); border: 0; padding: 18px 0 30px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-theme="ssblue"] .logo { font-style: italic; font-weight: 900; text-transform: uppercase; }
+[data-theme="ssblue"] .logo-icon { color: #ff7a1a; text-shadow: none; }
+[data-theme="ssblue"] .social-link { background: #081a30; border-color: #1d5f94; border-radius: 0 10px; corner-shape: bevel; backdrop-filter: none; }
+[data-theme="ssblue"] .navbar-container { background: #071a33f2; border: 1px solid #1d5f94; border-radius: 18px; corner-shape: bevel; box-shadow: 0 12px 30px #0007; backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-theme="ssblue"] .navbar-container::before { display: none; }
+[data-theme="ssblue"] .nav-item { border: 0; border-radius: 12px; corner-shape: bevel; color: #a9cdf0; }
+[data-theme="ssblue"] .nav-item:hover { background: #0d3560; box-shadow: none; }
+[data-theme="ssblue"] .nav-item.active { background: #00ccff; border: 0; color: #03101f; font-weight: 700; box-shadow: none; }
+
+/* Hero */
+.saiyan-sky { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+[data-theme="ssblue"] .saiyan-hero { --power: 0; display: block; height: max(720px, 100svh); padding: 0; overflow: clip; }
+.saiyan-name { position: absolute; left: clamp(18px, 3vw, 52px); top: 82px; font-size: clamp(4rem, 11vw, 12rem); font-style: italic; font-weight: 900; line-height: .8; letter-spacing: -.045em; text-transform: uppercase; color: #eefaff; -webkit-text-stroke: 14px #04122a; paint-order: stroke fill; }
+.saiyan-name span { display: block; }
+.saiyan-name span:last-child { margin-left: .16em; color: #ff7a1a; }
+.saiyan-figure { position: absolute; left: 68%; bottom: -8%; height: min(76%, 700px); aspect-ratio: 836 / 815; transform: translateX(-50%); }
+.saiyan-figure img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 calc(3px + var(--power) * 12px) #7fe6ff); }
+.saiyan-blue { opacity: 0; }
+.saiyan-hair { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; }
+.saiyan-spikes { transform-origin: 410px 190px; }
+:is(.is-ascended, .is-flaring) :is(.saiyan-blue, .saiyan-hair) { opacity: 1; }
+.is-flaring .saiyan-spikes { transform: scale(.82); }
+.saiyan-copy { position: absolute; left: 50%; bottom: 112px; transform: translateX(-50%); pointer-events: none; }
+.saiyan-copy > * { pointer-events: auto; }
+.saiyan-role { margin-bottom: 10px; color: #eefaff; font-size: 1.7rem; font-style: italic; font-weight: 700; line-height: 1.1; }
+.saiyan-lead { max-width: 45ch; margin-bottom: 22px; color: #c4dff8; font-size: 1.02rem; line-height: 1.6; }
+.saiyan-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+.saiyan-meter { position: absolute; right: clamp(76px, 7vw, 110px); bottom: 100px; width: 286px; padding: 20px 22px 22px; background: #04122ae8; border: 1.5px solid #1d5f94; border-radius: 0 28px; corner-shape: bevel; }
+.saiyan-meter p { color: #eefaff; font-size: 4rem; font-style: italic; font-weight: 900; line-height: .9; font-variant-numeric: tabular-nums; }
+.saiyan-meter small { display: block; margin-top: 8px; color: #c4dff8; font-size: 1rem; font-weight: 500; line-height: 1.3; }
+.saiyan-bar { height: 14px; margin: 14px 0; background: #0b2c52; clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%); }
+.saiyan-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff7a1a, #ffd23d 55%, #d9fbff); transform: scaleX(calc(.04 + var(--power) * .96)); transform-origin: left; }
+.saiyan-charge { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px 18px; border: 0; border-radius: 0 18px; corner-shape: bevel; background: #ff7a1a; color: #1c0a00; font: italic 700 1.1rem/1.2 var(--font-primary); touch-action: none; user-select: none; -webkit-user-select: none; transition: background .2s; }
+.saiyan-charge:hover { background: #ff9a3d; }
+.saiyan-charge:active { background: #ffd23d; }
+.saiyan-rock { position: absolute; z-index: 1; bottom: 2%; width: 42px; height: 34px; background: linear-gradient(140deg, #2f7fc4, #0a2747 60%); clip-path: polygon(18% 8%, 66% 0, 100% 42%, 78% 100%, 20% 88%, 0 44%); opacity: calc(var(--power) * 5); transform: translateY(calc(var(--power) * var(--lift))) rotate(calc(var(--power) * 200deg)); }
+.saiyan-rock:nth-of-type(1) { left: -12%; --lift: -430px; } .saiyan-rock:nth-of-type(2) { left: 4%; --lift: -190px; scale: .6; } .saiyan-rock:nth-of-type(3) { left: 98%; --lift: -330px; scale: .8; }
+.saiyan-rock:nth-of-type(4) { left: 108%; --lift: -520px; scale: 1.2; } .saiyan-rock:nth-of-type(5) { left: -22%; --lift: -250px; scale: 1.4; } .saiyan-rock:nth-of-type(6) { left: 88%; --lift: -140px; scale: .5; }
+.saiyan-flash { position: absolute; left: 68%; bottom: 34%; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #fff 30%, #8fecff 60%, #00ccff00 70%); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-charging .saiyan-figure img { animation: ki-shake .09s steps(2) infinite; }
+  @keyframes ki-shake { 0% { translate: calc(var(--power) * -5px) calc(var(--power) * 3px); } 100% { translate: calc(var(--power) * 5px) calc(var(--power) * -3px); } }
+  .is-ascended .saiyan-figure img { animation: ki-breathe 3.4s ease-in-out infinite; }
+  @keyframes ki-breathe { 50% { translate: 0 -7px; } }
+  .is-ascended .saiyan-flash { animation: ki-burst .9s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes ki-burst { from { opacity: 1; scale: 1; } 35% { opacity: 1; } to { opacity: 0; scale: 90; } }
+  .is-ascended .saiyan-hair { animation: ki-breathe 3.4s ease-in-out infinite; }
+  .is-ascended .saiyan-spikes { animation: ki-spike .7s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes ki-spike { from { transform: scale(.7, .45); } 30% { transform: scale(1.12, 1.2); } }
+  .is-ascended .saiyan-spikes-back { animation: ki-sway 1.7s ease-in-out infinite alternate; transform-origin: 410px 190px; }
+  @keyframes ki-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg) scale(1.02); } }
+  .saiyan-name span { animation: ki-dash .8s cubic-bezier(.16, 1, .3, 1) both; }
+  .saiyan-name span:last-child { animation-delay: .12s; }
+  @keyframes ki-dash { from { transform: translateX(-60vw) skewX(-24deg); } }
+}
+
+/* Dragon Balls */
+.dragon-balls { position: fixed; right: 18px; top: 50%; z-index: 998; display: grid; gap: 7px; transform: translateY(-58%); }
+.dragon-balls a { display: block; width: 36px; height: 36px; border-radius: 50%; }
+.dragon-balls circle { fill: #071a33; stroke: #2d6ea6; stroke-width: 1.5; }
+.dragon-balls path { fill: #2d6ea6; }
+.dragon-balls .is-found { background: radial-gradient(circle at 32% 26%, #fff6c9 0 9%, #ffc13d 24%, #ff8a12 58%, #c44a00); animation: ball-found .7s cubic-bezier(.16, 1, .3, 1); }
+.dragon-balls .is-found circle { fill: none; stroke: #ffe6a3; }
+.dragon-balls .is-found path { fill: #b81414; }
+@keyframes ball-found { from { transform: scale(2.6) rotate(-140deg); } }
+[data-wish] .dragon-balls .is-found { box-shadow: 0 2px 16px #ffb82e; }
+[data-theme="ssblue"][data-wish] #contact .section-title::before { content: 'Seven found. Make your wish.'; display: block; margin-bottom: 20px; color: #ffd23d; font: italic 700 clamp(1.2rem, 2.6vw, 2rem)/1.15 var(--font-display); letter-spacing: 0; text-transform: none; }
+
+/* Panels */
+[data-theme="ssblue"] :is(.card, .skill-block, .project-card, .project-featured, .achievement-card, .edu-card, .contact-form) { background: linear-gradient(160deg, #0b2a50f2, #06152bf2); border: 1.5px solid #1d5f94; border-radius: 0 30px; corner-shape: bevel; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-theme="ssblue"] :is(.skill-block, .project-card, .achievement-card, .edu-card):hover { background: linear-gradient(160deg, #0f3a6c, #081d3b); border-color: #00ccff; box-shadow: none; transform: translateY(-4px); }
+[data-theme="ssblue"] :is(.card, .project-featured, .achievement-card)::before, [data-theme="ssblue"] .card::after, [data-theme="ssblue"] :is(.project-scan-line, .achievement-card-glow, .achievement-burst) { display: none; }
+[data-theme="ssblue"] :is(.project-card-icon, .skill-block-icon, .edu-icon, .achievement-icon-wrapper, .experience-icon-wrapper, .contact-method-icon) { background: #00ccff; border: 0; border-radius: 12px; corner-shape: bevel; color: #03101f; box-shadow: none; animation: none; }
+[data-theme="ssblue"] :is(.skill-block-title, .project-card-title, .achievement-title, .edu-school, .experience-role, .category-title) { font-style: italic; font-weight: 700; font-size: 1.4rem; line-height: 1.15; }
+[data-theme="ssblue"] :is(.project-card-desc, .experience-description, .achievement-item, .edu-highlight, .edu-full, .achievement-org, .achievement-team, .achievement-date) { color: #b9d8f5; font-size: .98rem; font-style: normal; }
+
+/* Skills are ki blasts: press one and it fires. */
+[data-theme="ssblue"] .skills-layout { gap: 18px; }
+[data-theme="ssblue"] .skill-block { padding: 30px; }
+[data-theme="ssblue"] .skill-tag { padding: 9px 16px; background: #0a2747; border: 1.5px solid #2d6ea6; border-radius: 0 10px; corner-shape: bevel; color: #d9efff; font-size: 1.02rem; backdrop-filter: none; -webkit-backdrop-filter: none; cursor: inherit; }
+[data-theme="ssblue"] .skill-tag:hover { background: #00ccff; border-color: #00ccff; color: #03101f; box-shadow: none; }
+[data-theme="ssblue"] .skill-tag.ki-blast { background: #fff; border-color: #fff; box-shadow: 0 4px 30px #00ccff; }
+
+/* Projects: a ki flare rises behind whichever panel is picked. */
+[data-theme="ssblue"] .project-featured { gap: 48px; padding: 52px; margin-bottom: 18px; background: radial-gradient(ellipse 60% 120% at 14% 60%, #0a84d6, #0a3a78 45%, #06152b 78%); border-color: #00ccff; border-radius: 0 64px; }
+[data-theme="ssblue"] .project-featured::after { display: none; }
+[data-theme="ssblue"] .project-featured-icon { width: 190px; height: 190px; border: 0; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff, #a9f1ff 26%, #00b4f5 58%, #0a4dff); color: #03204a; }
+[data-theme="ssblue"] .project-featured-icon svg { width: 84px; height: 84px; }
+[data-theme="ssblue"] .project-featured-title { font-size: clamp(2.2rem, 5vw, 4.2rem); font-style: italic; font-weight: 900; line-height: .95; text-transform: uppercase; }
+[data-theme="ssblue"] .project-featured-desc { color: #d9efff; font-size: 1.08rem; max-width: 62ch; }
+[data-theme="ssblue"] .projects-grid { gap: 18px; }
+[data-theme="ssblue"] .project-card { isolation: isolate; padding: 28px; }
+[data-theme="ssblue"] .project-card::before { z-index: -1; inset: 0; top: 0; height: auto; opacity: 1; background: radial-gradient(ellipse 70% 100% at 50% 110%, #8fecff, #00a2ff 32%, #0a4dff66 58%, transparent 74%); transform: translateY(100%); transition: transform .55s cubic-bezier(.16, 1, .3, 1); }
+[data-theme="ssblue"] .project-card:hover::before { opacity: .5; transform: none; }
+[data-theme="ssblue"] .project-card:hover .project-card-title { color: #fff; }
+[data-theme="ssblue"] .project-tag { padding: 4px 10px; background: #061a33; border: 0; border-radius: 0 6px; corner-shape: bevel; color: #7fe6ff; font-size: .85rem; backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-theme="ssblue"] .project-link { padding: 9px 16px; background: #ff7a1a; color: #1c0a00; border-radius: 0 10px; corner-shape: bevel; font-size: .98rem; font-style: italic; font-weight: 700; }
+[data-theme="ssblue"] .project-link:hover { background: #ffd23d; box-shadow: none; }
+
+[data-theme="ssblue"] :is(.experience-timeline, .edu-timeline) { max-width: none; }
+[data-theme="ssblue"] .experience-item { padding: 38px; }
+[data-theme="ssblue"] .experience-role { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 900; }
+[data-theme="ssblue"] .experience-period { background: #ff7a1a; color: #1c0a00; border-radius: 0 8px; corner-shape: bevel; }
+
+/* Achievements: tournament placings. */
+[data-theme="ssblue"] .category-header { border-color: #1d5f94; }
+[data-theme="ssblue"] .achievements-grid { grid-template-columns: 1.5fr 1fr; gap: 18px; }
+[data-theme="ssblue"] .achievements-grid-leadership { grid-template-columns: repeat(3, 1fr); }
+[data-theme="ssblue"] .achievement-card { display: flex; flex-direction: column; padding: 30px; text-align: left; }
+[data-theme="ssblue"] .achievement-top { justify-content: flex-start; margin-bottom: 18px; }
+[data-theme="ssblue"] .achievement-icon-wrapper { margin: 0; }
+[data-theme="ssblue"] .achievement-position { order: -1; align-self: flex-start; margin-bottom: 18px; padding: 0; background: none; border: 0; color: #00ccff; font: italic 900 clamp(2.4rem, 4.6vw, 3.8rem)/.9 var(--font-display); text-transform: uppercase; }
+[data-theme="ssblue"] .achievement-highlight { background: linear-gradient(115deg, #ff7a1a, #e14d00 46%, #7d1f00); border-color: #ffd23d; }
+[data-theme="ssblue"] .achievement-highlight:hover { background: linear-gradient(115deg, #ff8b35, #ea5a0c 46%, #8f2807); border-color: #ffd23d; }
+[data-theme="ssblue"] .achievement-highlight .achievement-position { color: #fff; font-size: clamp(3.4rem, 8.6vw, 7.4rem); }
+[data-theme="ssblue"] .achievement-highlight :is(.achievement-title, .achievement-org, .achievement-team, .achievement-date) { color: #1c0a00; font-weight: 600; }
+[data-theme="ssblue"] .achievement-highlight .achievement-icon-wrapper { background: #1c0a00; color: #ffd23d; }
+[data-theme="ssblue"] .achievements-grid:not(.achievements-grid-leadership) .achievement-top { position: absolute; right: 28px; top: 28px; }
+[data-theme="ssblue"] .achievement-footer { border: 0; margin: 0; }
+
+[data-theme="ssblue"] .edu-card { padding: 30px; }
+[data-theme="ssblue"] .edu-dot { width: 18px; height: 18px; background: #ff7a1a; box-shadow: none; }
+[data-theme="ssblue"] .edu-bullet { background: #ff7a1a; box-shadow: none; }
+
+/* Contact */
+[data-theme="ssblue"] .contact-subtitle { color: #c4dff8; }
+[data-theme="ssblue"] :is(.contact-method, .contact-response) { padding: 0; background: none; border: 0; color: #c4dff8; font-size: 1rem; backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-theme="ssblue"] :is(.contact-method-label, .contact-socials-title) { font-size: .92rem; letter-spacing: 0; text-transform: none; }
+[data-theme="ssblue"] .contact-method-value { font-size: 1.05rem; }
+[data-theme="ssblue"] .contact-social-pill { background: #081a30; border: 1.5px solid #2d6ea6; border-radius: 0 12px; corner-shape: bevel; color: #d9efff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-theme="ssblue"] .contact-privacy-note { opacity: 1; font-size: .92rem; }
+[data-theme="ssblue"] .form-field .form-label { background: #0a2344; color: #b9d8f5; font-size: 1rem; }
+[data-theme="ssblue"] .form-field.active .form-label { color: #7fe6ff; font-size: .85rem; }
+[data-theme="ssblue"] .form-input { background: #0a2344; border: 1.5px solid #2d6ea6; border-radius: 0 12px; corner-shape: bevel; font-size: 1rem; caret-color: #ff9a3d; }
+[data-theme="ssblue"] .form-input:focus { border-color: #00ccff; box-shadow: none; outline: 2px solid #00ccff; }
+[data-theme="ssblue"] .btn-submit { padding: 18px; background: linear-gradient(90deg, #d9fbff, #00ccff 45%, #00aaff); color: #03101f; font-size: 1.3rem; font-weight: 900; text-transform: uppercase; }
+[data-theme="ssblue"] .btn-submit::before { background: linear-gradient(90deg, transparent, #fff, transparent); }
+[data-theme="ssblue"] .site-footer { border: 0; background: #020713e6; }
+[data-theme="ssblue"] .footer-top { padding: 0; background: none; border: 0; }
+[data-theme="ssblue"] .footer-top:hover { background: none; transform: none; }
+
+@media (max-width: 1100px) {
+  .saiyan-lead { max-width: 34ch; }
+  [data-theme="ssblue"] .skills-layout { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 820px) {
+  [data-theme="ssblue"] .container { padding-inline: 22px; }
+  [data-theme="ssblue"] .section { padding: 124px 0 30px; }
+  /* The header bar carries the seven balls on small screens. */
+  [data-theme="ssblue"] .header { padding: 10px 0 50px; background: #030a16; }
+  [data-theme="ssblue"] .section-title { margin-bottom: 32px; }
+  /* Name, figure and meter share the first screen; the copy follows. */
+  [data-theme="ssblue"] .saiyan-hero { display: flex; flex-direction: column; align-items: stretch; height: auto; padding: 118px 0 40px; }
+  .saiyan-name { position: static; padding-left: 18px; font-size: 19.5vw; }
+  .saiyan-name span:last-child { margin-left: .28em; }
+  .saiyan-figure { position: relative; left: auto; bottom: 0; align-self: flex-end; height: auto; width: min(100vw, 640px); margin-top: -8vw; transform: none; }
+  .saiyan-flash { left: 50%; bottom: 60%; }
+  .saiyan-meter { position: relative; right: auto; bottom: auto; z-index: 2; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 18px; width: auto; margin: 0; padding: 18px 22px; border-width: 1.5px 0; border-radius: 0; }
+  .saiyan-meter p { font-size: 2.7rem; }
+  .saiyan-meter small { font-size: .88rem; }
+  .saiyan-charge { padding-inline: 10px; font-size: 1rem; white-space: nowrap; }
+  .saiyan-bar { grid-column: 1 / -1; grid-row: 1; margin: 0 0 14px; }
+  .saiyan-copy { order: 1; position: static; text-shadow: none; transform: none; padding-top: 30px; }
+  .dragon-balls { z-index: 1000; top: 59px; right: 0; left: 0; grid-auto-flow: column; justify-content: center; gap: 9px; transform: none; }
+  .dragon-balls a { width: 30px; height: 30px; }
+  [data-theme="ssblue"] :is(.skills-layout, .achievements-grid) { grid-template-columns: 1fr; }
+  [data-theme="ssblue"] .project-featured { padding: 30px 24px; gap: 26px; align-items: flex-start; text-align: left; }
+  [data-theme="ssblue"] .project-featured-icon { width: 120px; height: 120px; }
+  [data-theme="ssblue"] .project-featured-icon svg { width: 54px; height: 54px; }
+  [data-theme="ssblue"] :is(.skill-block, .experience-item, .contact-form) { padding: 24px; }
+  [data-theme="ssblue"] .edu-line, [data-theme="ssblue"] .achievements-grid:not(.achievements-grid-leadership) .achievement-top { display: none; }
+}

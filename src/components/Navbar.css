@@ -21,13 +21,13 @@
         0 8px 32px rgba(0, 0, 0, 0.35),
         0 2px 8px rgba(0, 0, 0, 0.25),
         /* inner glow from accent color bleeding through */
-        inset 0 1px 0 rgba(255, 215, 0, 0.08),
+        inset 0 1px 0 color-mix(in srgb, var(--accent-gold) 8%, transparent),
         inset 0 -1px 0 rgba(0, 0, 0, 0.15),
         /* color bleed — subtle gold wash through the glass */
-        inset 0 0 30px rgba(255, 215, 0, 0.03);
+        inset 0 0 30px color-mix(in srgb, var(--accent-gold) 3%, transparent);
     padding: var(--spacing-xs) var(--spacing-sm);
     border-radius: var(--radius-xl);
-    border: 1px solid rgba(255, 215, 0, 0.08);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 8%, transparent);
     position: relative;
     overflow: hidden;
 }
@@ -39,10 +39,10 @@
     inset: 0;
     background: linear-gradient(
         135deg,
-        rgba(255, 215, 0, 0.04) 0%,
+        color-mix(in srgb, var(--accent-gold) 4%, transparent) 0%,
         transparent 40%,
         transparent 60%,
-        rgba(255, 107, 53, 0.03) 100%
+        color-mix(in srgb, var(--accent-orange) 3%, transparent) 100%
     );
     pointer-events: none;
     border-radius: inherit;
@@ -70,23 +70,23 @@
 .nav-item:hover {
     color: var(--text-primary);
     /* Neumorphic inset press on hover */
-    background: rgba(255, 215, 0, 0.06);
+    background: color-mix(in srgb, var(--accent-gold) 6%, transparent);
     box-shadow:
         inset 0 2px 4px rgba(0, 0, 0, 0.2),
-        inset 0 -1px 2px rgba(255, 215, 0, 0.05),
-        0 1px 2px rgba(255, 215, 0, 0.04);
+        inset 0 -1px 2px color-mix(in srgb, var(--accent-gold) 5%, transparent),
+        0 1px 2px color-mix(in srgb, var(--accent-gold) 4%, transparent);
 }
 
 .nav-item.active {
-    background: rgba(255, 215, 0, 0.12);
+    background: color-mix(in srgb, var(--accent-gold) 12%, transparent);
     color: var(--accent-gold);
     /* Neumorphic raised + glass glow */
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.08),
         inset 0 -2px 4px rgba(0, 0, 0, 0.15),
-        0 2px 8px rgba(255, 215, 0, 0.15),
-        0 0 16px rgba(255, 215, 0, 0.08);
-    border: 1px solid rgba(255, 215, 0, 0.12);
+        0 2px 8px color-mix(in srgb, var(--accent-gold) 15%, transparent),
+        0 0 16px color-mix(in srgb, var(--accent-gold) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 12%, transparent);
 }
 
 .nav-icon {

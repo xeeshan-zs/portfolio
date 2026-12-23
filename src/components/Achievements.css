@@ -13,7 +13,7 @@
     gap: var(--spacing-sm);
     margin-bottom: var(--spacing-lg);
     padding-bottom: var(--spacing-sm);
-    border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent-gold) 10%, transparent);
 }
 
 .category-icon {
@@ -45,11 +45,11 @@
     background: rgba(17, 17, 34, 0.2);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 215, 0, 0.08);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 8%, transparent);
     border-radius: var(--radius-lg);
     transition: var(--transition-normal);
     overflow: hidden;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 215, 0, 0.04);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1), inset 0 1px 0 color-mix(in srgb, var(--accent-gold) 4%, transparent);
 }
 
 .achievement-card-glow {
@@ -58,7 +58,7 @@
     left: -40%;
     width: 180%;
     height: 180%;
-    background: radial-gradient(circle at center, rgba(255, 215, 0, 0.04) 0%, transparent 50%);
+    background: radial-gradient(circle at center, color-mix(in srgb, var(--accent-gold) 4%, transparent) 0%, transparent 50%);
     opacity: 0;
     transition: opacity 0.4s;
     pointer-events: none;
@@ -69,16 +69,16 @@
 }
 
 .achievement-card:hover {
-    border-color: rgba(255, 215, 0, 0.18);
+    border-color: color-mix(in srgb, var(--accent-gold) 18%, transparent);
     transform: translateY(-4px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 20px rgba(255, 215, 0, 0.08), inset 0 1px 0 rgba(255, 215, 0, 0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 20px color-mix(in srgb, var(--accent-gold) 8%, transparent), inset 0 1px 0 color-mix(in srgb, var(--accent-gold) 8%, transparent);
     background: rgba(17, 17, 34, 0.3);
 }
 
 /* ─── Highlighted card ──────────────────────────────────────── */
 .achievement-highlight {
-    border-color: rgba(255, 215, 0, 0.2);
-    background: linear-gradient(135deg, rgba(17, 17, 34, 0.3), rgba(255, 215, 0, 0.03));
+    border-color: color-mix(in srgb, var(--accent-gold) 20%, transparent);
+    background: linear-gradient(135deg, rgba(17, 17, 34, 0.3), color-mix(in srgb, var(--accent-gold) 3%, transparent));
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
 }
@@ -112,7 +112,7 @@
     height: 70px;
     transform-origin: 0 0;
     transform: rotate(var(--ray-angle)) translateY(-70px);
-    background: linear-gradient(to top, transparent, rgba(255, 215, 0, 0.15));
+    background: linear-gradient(to top, transparent, color-mix(in srgb, var(--accent-gold) 15%, transparent));
     border-radius: 1px;
     animation: burstPulse 3s ease-in-out infinite;
     animation-delay: calc(var(--ray-angle) * 0.006s);
@@ -140,27 +140,27 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 215, 0, 0.08);
+    background: color-mix(in srgb, var(--accent-gold) 8%, transparent);
     border-radius: var(--radius-full);
-    border: 1px solid rgba(255, 215, 0, 0.15);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 15%, transparent);
     color: var(--accent-gold);
     transition: var(--transition-normal);
 }
 
 .achievement-card:hover .achievement-icon-wrapper {
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--accent-gold) 20%, transparent);
 }
 
 .achievement-highlight .achievement-icon-wrapper {
-    background: rgba(255, 215, 0, 0.14);
-    border-color: rgba(255, 215, 0, 0.35);
-    box-shadow: 0 0 12px rgba(255, 215, 0, 0.15);
+    background: color-mix(in srgb, var(--accent-gold) 14%, transparent);
+    border-color: color-mix(in srgb, var(--accent-gold) 35%, transparent);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent-gold) 15%, transparent);
     animation: iconGlow 2.5s ease-in-out infinite;
 }
 
 @keyframes iconGlow {
-    0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.15); }
-    50%       { box-shadow: 0 0 24px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.15); }
+    0%, 100% { box-shadow: 0 0 10px color-mix(in srgb, var(--accent-gold) 15%, transparent); }
+    50%       { box-shadow: 0 0 24px color-mix(in srgb, var(--accent-gold) 40%, transparent), 0 0 40px color-mix(in srgb, var(--accent-gold) 15%, transparent); }
 }
 
 .achievement-title {
@@ -180,9 +180,9 @@
 .achievement-position {
     display: inline-block;
     padding: 3px 10px;
-    background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(255, 107, 53, 0.2));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-gold) 25%, transparent), color-mix(in srgb, var(--accent-orange) 20%, transparent));
     color: var(--accent-gold);
-    border: 1px solid rgba(255, 215, 0, 0.2);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 20%, transparent);
     border-radius: 8px;
     font-size: 0.65rem;
     font-weight: 700;
@@ -210,7 +210,7 @@
 .achievement-footer {
     margin-top: var(--spacing-sm);
     padding-top: var(--spacing-xs);
-    border-top: 1px solid rgba(255, 215, 0, 0.08);
+    border-top: 1px solid color-mix(in srgb, var(--accent-gold) 8%, transparent);
     position: relative;
     z-index: 1;
 }

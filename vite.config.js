@@ -8,7 +8,6 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ['three'],
           firebase: ['firebase/app', 'firebase/analytics', 'firebase/firestore'],
           vendor: ['react', 'react-dom', 'lucide-react'],
         },

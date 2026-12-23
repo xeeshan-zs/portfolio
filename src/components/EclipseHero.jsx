@@ -1,19 +1,97 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Box, Hand, RotateCcw } from 'lucide-react';
-import portrait from '../assets/profile.webp';
+import { ArrowUpRight, Hand } from 'lucide-react';
+import portrait from '../assets/portrait.webp';
+import ShaderCanvas from './ShaderCanvas';
+import { prepare } from '../shader';
 import '../eclipse.css';
 
-const Cuboid = ({ className }) => (
-    <div className={`eclipse-cube ${className}`}>
-        {['front', 'back', 'right', 'left', 'top', 'bottom'].map(face => (
-            <span key={face} className={`eclipse-cube-${face}`} />
-        ))}
-    </div>
-);
+const SKY = `
+uniform vec2 uSun, uMoon; uniform float uR, uGain, uReach;
+void main() {
+  vec2 p = (px - uSun) / uR;
+  float d = length(p), aa = 1.2 / uR;
+  vec2 dir = p / max(d, 1e-4);
+  float x = max(d - 1., 0.) * uR / uReach;
+  float off = length(uMoon);
+  float totality = 1. - smoothstep(.02, .3, off);
+
+  // Corona: noise that runs along the radius, longest at the poles so the name stays readable.
+  float ray = x > 3. || uGain <= 0. ? 0. : fbm(vec3(dir * 2.8, uTime * .035 + x * .16));
+  float fine = x > 3. || uGain <= 0. ? 0. : noise(vec3(dir * 26., x * 1.4 - uTime * .14));
+  float reach = mix(.16, 1.15, smoothstep(.34, .72, ray)) * mix(1.35, .42, abs(dir.x));
+  float corona = exp(-x / (reach * .5 + .05)) * (.4 + .8 * ray + .4 * fine * exp(-x * 2.2));
+  vec3 bone = vec3(.97, .97, .9), lime = vec3(.78, .95, .36);
+  vec3 col = corona * mix(lime * .75, bone, exp(-x * 4.)) * mix(.25, 1.15, totality);
+  col += exp(-x * 22.) * bone * .9 + vec3(.13, .19, .06) * exp(-x * 1.5);
+
+  // The sun is only visible where the moon is not.
+  float moon = (1. - smoothstep(1.012 - aa, 1.012 + aa, length(p - uMoon)));
+  float sun = (1. - smoothstep(1. - aa, 1. + aa, d)) * (1. - moon);
+  col *= 1. - moon;
+  col += sun * vec3(1.5, 1.5, 1.35);
+
+  // Diamond ring at the widest gap.
+  vec2 bead = -uMoon / max(off, 1e-4);
+  vec2 q = (p - bead) * uR / 230.;
+  float b = dot(q, q);
+  float flare = smoothstep(.012, .05, off) * (1. - smoothstep(.5, 1.6, off) * .8);
+  col += flare * vec3(1., 1., .84) * (.006 / (b + .004) + .05 / (sqrt(b) + .12));
+  col += flare * bone * .35 * exp(-abs(q.y) * 60.) * exp(-abs(q.x) * 2.4);
+
+  // Stars go out near the glare.
+  vec2 cell = floor(px / 46.), at = fract(px / 46.) - .5;
+  float seed = hash(vec3(cell, 3.));
+  vec2 jitter = vec2(hash(vec3(cell, 7.)), hash(vec3(cell, 11.))) - .5;
+  float star = step(.8, seed) * (1. - smoothstep(0., .026, length(at - jitter * .8))) * (.4 + .6 * sin(uTime * (.4 + seed) + seed * 90.));
+  vec3 base = vec3(.035, .041, .031) + star * .45 * bone * (1. - moon);
+
+  col = 1. - exp(-col * 1.5);
+  base = mix(base, vec3(.012, .014, .01), moon * uGain);
+  gl_FragColor = vec4(base + col * uGain + (hash(vec3(gl_FragCoord.xy, 1.)) - .5) / 255., 1.);
+}`;
+prepare(SKY);
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+// Hero: the disc is locked behind the card. Contact: the same sun rises as a horizon.
+function sky(set, { time, width, height, pointer, still, canvas }) {
+    const stage = document.querySelector('.eclipse-stage')?.getBoundingClientRect();
+    const contact = document.getElementById('contact')?.getBoundingClientRect();
+    const rise = contact ? clamp((height - contact.top) / (height * .7), 0, 1) : 0;
+    let x, y, radius, gain, reach, moonX, moonY;
+    if (rise > 0) {
+        radius = Math.max(width, 900) * 1.1;
+        x = width / 2;
+        y = contact.top + radius + 24;
+        gain = rise;
+        reach = 210;
+        const lean = still ? .3 : clamp((pointer.x - x) / width, -.5, .5);
+        moonX = -lean * .03;
+        moonY = .022;
+    } else if (stage) {
+        x = stage.left + stage.width / 2;
+        y = stage.top + stage.height * .47;
+        radius = Math.min(stage.width * .43, 190);
+        gain = clamp((stage.bottom + 60) / (height * .75), 0, 1);
+        reach = radius;
+        const intro = still ? 1 : clamp((time - .1) / 1.5, 0, 1);
+        const away = 2.3 * (1 - intro) ** 2.4;
+        moonX = -away + (pointer.x < -9e3 ? 0 : clamp((pointer.x - x) / width, -.5, .5) * .075);
+        moonY = -away * .38 + (pointer.y < -9e3 ? 0 : clamp((pointer.y - y) / height, -.5, .5) * .075);
+    }
+    // Between hero and contact the sky is plain, so one frame is enough.
+    const plain = !gain;
+    if (plain && canvas.dataset.plain) return false;
+    canvas.dataset.plain = plain ? 'yes' : '';
+    set('uSun', x ?? 0, y ?? 0);
+    set('uMoon', moonX ?? 0, moonY ?? 0);
+    set('uR', radius ?? 1);
+    set('uReach', reach ?? 1);
+    set('uGain', gain ?? 0);
+}
 
 function IdentitySculpture() {
     const stageRef = useRef(null);
-    const [expanded, setExpanded] = useState(false);
     const [flipped, setFlipped] = useState(false);
     const [dragging, setDragging] = useState(false);
     const rotation = useRef({ x: 0, y: 0 });
@@ -30,7 +108,6 @@ function IdentitySculpture() {
     const resetView = () => {
         applyRotation(0, 0);
         setFlipped(false);
-        setExpanded(false);
         stageRef.current?.style.removeProperty('--look-x');
         stageRef.current?.style.removeProperty('--look-y');
     };
@@ -135,7 +212,7 @@ function IdentitySculpture() {
         <div className="eclipse-artwork">
             <div
                 ref={stageRef}
-                className={`eclipse-stage${expanded ? ' is-expanded' : ''}${flipped ? ' is-flipped' : ''}${dragging ? ' is-dragging' : ''}`}
+                className={`eclipse-stage${flipped ? ' is-flipped' : ''}${dragging ? ' is-dragging' : ''}`}
                 role="button"
                 tabIndex="0"
                 aria-label="Interactive 3D profile. Drag to rotate, tap to flip, or use arrow keys."
@@ -147,44 +224,29 @@ function IdentitySculpture() {
                 onClick={handleStageClick}
                 onKeyDown={handleStageKeyDown}
             >
-                <div className="eclipse-stage-grid" aria-hidden="true" />
-                <span className="eclipse-coordinate eclipse-coordinate-top" aria-hidden="true">FIG. 01 / THE MAKER</span>
-                <span className="eclipse-coordinate eclipse-coordinate-side" aria-hidden="true">創造する / CREATE</span>
-                <div className="eclipse-ground-shadow" aria-hidden="true" />
                 <div className="eclipse-scene" aria-hidden="true">
-                    <div className="eclipse-orbit eclipse-orbit-outer"><span /><span /></div>
                     <div className="eclipse-orbit eclipse-orbit-inner"><span /><span /></div>
                     <div className="eclipse-identity">
-                        <div className="eclipse-card-back"><span>ZS</span><small>BUILD / SHIP / IMPROVE</small><i>FULL STACK · 2026</i></div>
+                        <div className="eclipse-card-back"><span>ZS</span><small>Build, ship, improve</small></div>
                         <div className="eclipse-card-edge eclipse-card-edge-right" />
                         <div className="eclipse-card-edge eclipse-card-edge-bottom" />
                         <div className="eclipse-identity-front">
-                            <div className="eclipse-id-top"><span>ZS — CREATOR SERIES</span><span>✳</span></div>
+                            <div className="eclipse-id-top"><span>ZS</span><span>Creator series</span></div>
                             <div className="eclipse-id-portrait">
-                                <img src={portrait} alt="" width="820" height="1024" draggable="false" />
+                                <img src={portrait} alt="" width="836" height="815" draggable="false" />
                                 <span className="eclipse-id-kanji">創</span>
-                                <span className="eclipse-id-cross">+</span>
                             </div>
                             <div className="eclipse-id-bottom">
                                 <strong>Zeeshan<br />Sarfraz.</strong>
-                                <span>FULL STACK<br />DEVELOPER ↗</span>
+                                <span>Full stack<br />developer</span>
                             </div>
-                            <div className="eclipse-id-barcode"><i /><span>31.52° N / 74.35° E</span></div>
+                            <div className="eclipse-id-barcode"><i /><span>31.52° N, 74.35° E</span></div>
                         </div>
                     </div>
-                    <Cuboid className="eclipse-cube-lime" />
-                    <Cuboid className="eclipse-cube-chrome" />
-                    <div className="eclipse-satellite"><span>WEB</span><i /> <span>MOBILE</span></div>
                 </div>
-                <div className="eclipse-gesture-guide" aria-hidden="true"><Hand size={13} /><span>DRAG</span><i /> <span>TAP TO FLIP</span></div>
-                <span className="eclipse-stage-index" aria-hidden="true">01 — ∞</span>
             </div>
             <div className="eclipse-artwork-controls">
-                <span className="eclipse-interaction-hint"><Hand size={13} /> DRAG TO ROTATE · TAP TO FLIP</span>
-                <button type="button" className="eclipse-inspect" aria-pressed={expanded} onClick={() => expanded ? resetView() : setExpanded(true)}>
-                    {expanded ? <RotateCcw size={14} /> : <Box size={14} />}
-                    {expanded ? 'Reset view' : 'Explore in 3D'}
-                </button>
+                <span className="eclipse-interaction-hint"><Hand size={16} /> Drag to rotate, tap to flip</span>
             </div>
         </div>
     );
@@ -193,30 +255,25 @@ function IdentitySculpture() {
 export default function EclipseHero() {
     return (
         <section id="hero" className="eclipse-hero section" aria-labelledby="eclipse-name">
-            <div className="container">
-                <div className="eclipse-intro-line">
-                    <span><i /> CODE. CRAFT. CHARACTER.</span>
-                    <span>LAHORE, PK <span className="eclipse-intro-plus">+</span> WORKING EVERYWHERE</span>
+            <ShaderCanvas className="eclipse-sky" frag={SKY} frame={sky} />
+            <div className="eclipse-title-row">
+                <h1 id="eclipse-name"><span>Zeeshan</span> <span>Sarfraz</span></h1>
+                <IdentitySculpture />
+            </div>
+            <div className="container eclipse-hero-foot">
+                <div>
+                    <p className="eclipse-hero-statement">A little imagination.<br />A lot of engineering.</p>
+                    <p className="eclipse-hero-description">I turn ideas into considered web and mobile experiences. Built with React, Flutter, and a focus on the people using them.</p>
                 </div>
-                <div className="eclipse-hero-grid">
-                    <div className="eclipse-hero-copy">
-                        <p className="eclipse-eyebrow">FULL STACK DEVELOPER</p>
-                        <h1 id="eclipse-name">Zeeshan<br /><span>Sarfraz</span><em>.</em></h1>
-                        <p className="eclipse-hero-statement">A little imagination.<br />A lot of engineering.</p>
-                        <p className="eclipse-hero-description">I turn ideas into considered web and mobile experiences. Built with React, Flutter, and a focus on the people using them.</p>
-                        <div className="eclipse-actions">
-                            <a className="btn btn-primary" href="#projects">Discover my work <ArrowUpRight size={19} /></a>
-                            <a className="eclipse-resume" href="/Zeeshan_Sarfraz_Resume.pdf" target="_blank" rel="noopener noreferrer">View résumé <ArrowUpRight size={16} /></a>
-                        </div>
-                        <div className="eclipse-signature"><span>設計と開発</span><span>THOUGHTFULLY DESIGNED. PURPOSEFULLY BUILT.</span></div>
-                    </div>
-                    <IdentitySculpture />
+                <div className="eclipse-actions">
+                    <a className="btn btn-primary" href="#projects">Discover my work <ArrowUpRight size={19} /></a>
+                    <a className="eclipse-resume" href="/Zeeshan_Sarfraz_Resume.pdf" target="_blank" rel="noopener noreferrer">View résumé <ArrowUpRight size={16} /></a>
                 </div>
-                <div className="eclipse-proof-strip">
-                    <div><span className="eclipse-proof-number">01</span><span><strong>Ideas → production</strong><small>Live websites for real clients</small></span></div>
-                    <div><span className="eclipse-proof-number">1st</span><span><strong>CosmoCon ’25</strong><small>Web Hackathon · PUCIT</small></span></div>
-                    <a href="#skills" className="eclipse-scroll-link"><span>EXPLORE THE<br />FULL PICTURE</span><ArrowDown size={21} /></a>
-                </div>
+                <ul className="eclipse-proof">
+                    <li><strong>Full stack developer</strong>Lahore, Pakistan</li>
+                    <li><strong>1st place</strong>CosmoCon ’25 Web Hackathon, PUCIT</li>
+                    <li><strong>In production</strong>Live websites for real clients</li>
+                </ul>
             </div>
         </section>
     );

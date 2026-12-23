@@ -18,7 +18,7 @@ const Footer = () => {
             <div className="container">
                 <div className="footer-top card">
                     <div className="footer-brand">
-                        <a href="#hero" className="footer-logo">Zeeshan<span className="text-accent">.</span></a>
+                        <a href="#hero" className="footer-logo"><span>Zeeshan<span className="text-accent">.</span></span></a>
                         <p className="footer-tagline">
                             Building reliable products with clean code, thoughtful UX, and real-world impact.
                         </p>
@@ -52,10 +52,6 @@ const Footer = () => {
                 </div>
                 <div className="footer-bottom">
                     <p>© 2026 Zeeshan Sarfraz. Crafted with React & Vite.</p>
-                    <p className="footer-scouter">
-                        <span className="footer-scouter-dot" />
-                        SCOUTER: POWER LEVEL ∞
-                    </p>
                 </div>
             </div>
         </footer>

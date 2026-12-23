@@ -8,6 +8,7 @@ const EMAILJS_TEMPLATE_ID = 'template_ywsa3t9';
 const EMAILJS_PUBLIC_KEY = 'gmBtwJOlcKZyX1xA2';
 
 const Contact = ({ theme }) => {
+    const isSaiyan = theme === 'ssblue';
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
     const [focused, setFocused] = useState(null);
     const [charging, setCharging] = useState(false);
@@ -110,12 +111,6 @@ const Contact = ({ theme }) => {
                             <span>Usually responds within 24 hours</span>
                         </div>
 
-                        {/* DBZ scouter card */}
-                        <div className="contact-scouter">
-                            <span className="scouter-label">SCOUTER READING</span>
-                            <span className="scouter-value">POWER LEVEL: ∞</span>
-                        </div>
-
                         {/* Secure note */}
                         <p className="contact-privacy-note">
                             <Zap size={11} />
@@ -185,15 +180,12 @@ const Contact = ({ theme }) => {
                                         <span className="ki-orb-mini" />
                                         <span className="ki-orb-mini" />
                                     </span>
-                                    {theme === 'editorial' || theme === 'eclipse' ? 'Sending...' : 'Charging Ki...'}
+                                    {isSaiyan ? 'Charging ki...' : 'Sending...'}
                                 </>
                             ) : sent ? (
-                                <>{theme === 'editorial' || theme === 'eclipse' ? 'Message sent!' : '⚡ Message Sent!'}</>
+                                'Message sent!'
                             ) : (
-                                <>
-                                    <span className="ki-send-icon">⚡</span>
-                                    {theme === 'editorial' || theme === 'eclipse' ? 'Send message' : 'Fire Kamehameha'}
-                                </>
+                                isSaiyan ? 'Fire Kamehameha' : 'Send message'
                             )}
                         </button>
                     </form>

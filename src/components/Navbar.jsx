@@ -41,7 +41,7 @@ const Navbar = () => {
       const isMobile = window.innerWidth <= 768;
       const headerOffset = isMobile ? 80 : 100;
       const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset - parseFloat(getComputedStyle(element).scrollMarginTop);
 
       window.scrollTo({
         top: offsetPosition,

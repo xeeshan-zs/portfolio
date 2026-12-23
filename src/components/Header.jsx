@@ -6,7 +6,7 @@ const Header = () => {
             <div className="container flex-between">
                 <a href="#hero" className="logo">
                     <span className="logo-icon">★</span>
-                    Zeeshan<span className="text-accent">.</span>
+                    <span>Zeeshan<span className="text-accent">.</span></span>
                 </a>
                 <div className="header-social">
                     <a

@@ -29,7 +29,7 @@
     background: rgba(17, 17, 34, 0.2);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 215, 0, 0.08);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 8%, transparent);
     border-radius: var(--radius-md);
 }
 
@@ -39,9 +39,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 215, 0, 0.08);
+    background: color-mix(in srgb, var(--accent-gold) 8%, transparent);
     border-radius: 10px;
-    border: 1px solid rgba(255, 215, 0, 0.12);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 12%, transparent);
     color: var(--accent-gold);
     flex-shrink: 0;
 }
@@ -94,7 +94,7 @@
     background: rgba(17, 17, 34, 0.2);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 215, 0, 0.08);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 8%, transparent);
     border-radius: 24px;
     color: var(--text-secondary);
     font-size: 0.85rem;
@@ -105,9 +105,9 @@
 
 .contact-social-pill:hover {
     color: var(--accent-gold);
-    border-color: rgba(255, 215, 0, 0.3);
-    background: rgba(255, 215, 0, 0.06);
-    box-shadow: 0 0 12px rgba(255, 215, 0, 0.08);
+    border-color: color-mix(in srgb, var(--accent-gold) 30%, transparent);
+    background: color-mix(in srgb, var(--accent-gold) 6%, transparent);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent-gold) 8%, transparent);
     transform: translateY(-2px);
 }
 
@@ -148,7 +148,7 @@
     background: rgba(17, 17, 34, 0.2);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 215, 0, 0.06);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 6%, transparent);
     border-radius: 10px;
 }
 
@@ -166,13 +166,13 @@
     background: rgba(17, 17, 34, 0.25);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 215, 0, 0.08);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 8%, transparent);
     border-radius: var(--radius-lg);
     transition: var(--transition-normal);
 }
 
 .contact-form:hover {
-    border-color: rgba(255, 215, 0, 0.15);
+    border-color: color-mix(in srgb, var(--accent-gold) 15%, transparent);
 }
 
 .form-field {
@@ -205,7 +205,7 @@
     width: 100%;
     padding: 14px 16px;
     background: rgba(17, 17, 34, 0.3);
-    border: 1px solid rgba(255, 215, 0, 0.08);
+    border: 1px solid color-mix(in srgb, var(--accent-gold) 8%, transparent);
     border-radius: 10px;
     font-family: var(--font-primary);
     font-size: 0.9rem;
@@ -216,7 +216,7 @@
 .form-input:focus {
     outline: none;
     border-color: var(--accent-gold);
-    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.08);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-gold) 8%, transparent);
 }
 
 .form-input::placeholder {
@@ -235,67 +235,13 @@
     font-size: 0.95rem;
 }
 
-/* ─── Scouter Reading Card ──────────────────────────────────── */
-.contact-scouter {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 12px 16px;
-    background: rgba(17, 17, 34, 0.2);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 215, 0, 0.15);
-    border-radius: 10px;
-    position: relative;
-    overflow: hidden;
-}
-
-.contact-scouter::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
-}
-
-.scouter-label {
-    font-size: 0.55rem;
-    font-weight: 700;
-    letter-spacing: 2.5px;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-}
-
-.scouter-value {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--accent-gold);
-    font-family: 'SF Mono', Consolas, monospace;
-    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
-    animation: scouterFlicker 4s ease-in-out infinite;
-}
-
-@keyframes scouterFlicker {
-    0%, 90%, 100% { opacity: 1; }
-    92%  { opacity: 0.6; }
-    94%  { opacity: 1; }
-    96%  { opacity: 0.7; }
-    98%  { opacity: 1; }
-}
-
 /* ─── Ki Send Button ────────────────────────────────────────── */
 .ki-send-btn {
     transition: var(--transition-normal), box-shadow 0.2s;
 }
 
 .ki-send-btn:hover:not(:disabled) {
-    box-shadow: var(--aura-glow), 0 0 40px rgba(255, 215, 0, 0.15);
-}
-
-.ki-send-icon {
-    font-size: 1rem;
+    box-shadow: var(--aura-glow), 0 0 40px color-mix(in srgb, var(--accent-gold) 15%, transparent);
 }
 
 .ki-charging {
@@ -303,7 +249,7 @@
     background-size: 200% 100%;
     animation: kiChargeWave 0.6s linear infinite;
     cursor: wait;
-    box-shadow: 0 0 20px var(--accent-gold), 0 0 40px rgba(255, 215, 0, 0.3) !important;
+    box-shadow: 0 0 20px var(--accent-gold), 0 0 40px color-mix(in srgb, var(--accent-gold) 30%, transparent) !important;
 }
 
 @keyframes kiChargeWave {
