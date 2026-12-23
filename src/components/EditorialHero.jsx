@@ -85,7 +85,7 @@ export default function EditorialHero() {
                     <div className="manga-panel manga-face">
                         <div className="manga-in">
                             <img className="manga-fallback" src={portrait} alt="Illustrated portrait of Zeeshan Sarfraz" width="836" height="815" fetchPriority="high" />
-                            <ShaderCanvas className="manga-ink" frag={HALFTONE} frame={print} image={portrait} />
+                            <ShaderCanvas className="manga-ink" quality={2} frag={HALFTONE} frame={print} image={portrait} />
                             <p className="manga-bubble">I build useful digital products, from responsive web experiences to mobile apps.</p>
                             <span className="manga-sfx" lang="ja" aria-hidden="true">ドドン</span>
                         </div>
